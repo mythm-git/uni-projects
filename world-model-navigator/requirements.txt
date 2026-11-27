@@ -1,0 +1,7 @@
+numpy
+pymunk
+torch
+fastapi
+uvicorn
+pytest
+httpx

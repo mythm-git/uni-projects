@@ -1,0 +1,16 @@
+{
+  "torch_threads": 1,
+  "candidates": 32,
+  "horizon_steps": 30,
+  "warmup_plans": 5,
+  "plan": {
+    "count": 100,
+    "mean_ms": 6.942240001808386,
+    "p95_ms": 7.48672998015536
+  },
+  "model_forward_batch": {
+    "count": 3000,
+    "mean_ms": 0.045304800131513424,
+    "p95_ms": 0.05780500359833238
+  }
+}

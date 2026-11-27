@@ -1,0 +1,68 @@
+{
+  "checkpoint": "experimental_model.pt",
+  "cpu_threads": 1,
+  "candidates": 32,
+  "horizon_steps": 30,
+  "results": [
+    {
+      "level": "dynamic",
+      "seed": 0,
+      "status": "success",
+      "ticks": 478,
+      "path_interrupted": true,
+      "plan_changed": true,
+      "latency_mean_ms": 8.892186597222462,
+      "latency_p95_ms": 10.190019989386201
+    },
+    {
+      "level": "dynamic",
+      "seed": 1,
+      "status": "success",
+      "ticks": 244,
+      "path_interrupted": true,
+      "plan_changed": true,
+      "latency_mean_ms": 8.996769998339005,
+      "latency_p95_ms": 10.32750500162365
+    },
+    {
+      "level": "dynamic",
+      "seed": 2,
+      "status": "success",
+      "ticks": 291,
+      "path_interrupted": true,
+      "plan_changed": true,
+      "latency_mean_ms": 9.952475000075841,
+      "latency_p95_ms": 10.060119988338556
+    },
+    {
+      "level": "dynamic",
+      "seed": 3,
+      "status": "success",
+      "ticks": 334,
+      "path_interrupted": true,
+      "plan_changed": true,
+      "latency_mean_ms": 79.63193823396817,
+      "latency_p95_ms": 112.1179699897766
+    },
+    {
+      "level": "dynamic",
+      "seed": 4,
+      "status": "success",
+      "ticks": 620,
+      "path_interrupted": true,
+      "plan_changed": true,
+      "latency_mean_ms": 85.46149599854834,
+      "latency_p95_ms": 135.78461998840794
+    },
+    {
+      "level": "dynamic",
+      "seed": 5,
+      "status": "success",
+      "ticks": 199,
+      "path_interrupted": true,
+      "plan_changed": true,
+      "latency_mean_ms": 94.18820487775432,
+      "latency_p95_ms": 167.1931000018958
+    }
+  ]
+}

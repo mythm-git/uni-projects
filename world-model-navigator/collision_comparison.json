@@ -1,0 +1,107 @@
+{
+  "seed": {
+    "training": 424243,
+    "heldout_targeted": 999001,
+    "heldout_general": 999002
+  },
+  "baseline": {
+    "targeted": {
+      "collision": {
+        "count": 1323,
+        "position_mean": 0.003727079601958394,
+        "velocity_mean": 2.6609787940979004,
+        "velocity_p90": 5.451467037200928
+      },
+      "free": {
+        "count": 10677,
+        "position_mean": 0.003450904507189989,
+        "velocity_mean": 0.07546939700841904,
+        "velocity_p90": 0.15963323414325714
+      },
+      "rollout_12": {
+        "contains_collision": {
+          "count": 965,
+          "position_mean": 1.0848998334039541
+        },
+        "no_collision": {
+          "count": 35,
+          "position_mean": 0.11376479506872172
+        }
+      }
+    },
+    "general_one_step": {
+      "collision": {
+        "count": 253,
+        "position_mean": 0.0042581623420119286,
+        "velocity_mean": 0.608801543712616,
+        "velocity_p90": 1.4513828754425049
+      },
+      "free": {
+        "count": 11747,
+        "position_mean": 0.0030273953452706337,
+        "velocity_mean": 0.05557945743203163,
+        "velocity_p90": 0.09791607409715652
+      },
+      "rollout_30": {
+        "contains_collision": {
+          "count": 0,
+          "position_mean": null
+        },
+        "no_collision": {
+          "count": 0,
+          "position_mean": null
+        }
+      }
+    }
+  },
+  "improved": {
+    "targeted": {
+      "collision": {
+        "count": 1323,
+        "position_mean": 0.004950577858835459,
+        "velocity_mean": 1.0390193462371826,
+        "velocity_p90": 1.9693095684051514
+      },
+      "free": {
+        "count": 10677,
+        "position_mean": 0.0045554982498288155,
+        "velocity_mean": 0.29391011595726013,
+        "velocity_p90": 0.5404811501502991
+      },
+      "rollout_12": {
+        "contains_collision": {
+          "count": 965,
+          "position_mean": 0.31288759991486226
+        },
+        "no_collision": {
+          "count": 35,
+          "position_mean": 0.35446579903852127
+        }
+      }
+    },
+    "general_one_step": {
+      "collision": {
+        "count": 253,
+        "position_mean": 0.008859616704285145,
+        "velocity_mean": 0.6310259103775024,
+        "velocity_p90": 1.5668518543243408
+      },
+      "free": {
+        "count": 11747,
+        "position_mean": 0.00689060240983963,
+        "velocity_mean": 0.12074677646160126,
+        "velocity_p90": 0.19470897316932678
+      },
+      "rollout_30": {
+        "contains_collision": {
+          "count": 0,
+          "position_mean": null
+        },
+        "no_collision": {
+          "count": 0,
+          "position_mean": null
+        }
+      }
+    }
+  }
+}
