@@ -88,7 +88,7 @@ def main():
                 state=predict(model,state,tr[start+j][1])
             errors.append(np.linalg.norm(np.array(state["position"])-np.array(tr[start+29][2]["position"])))
     metrics["rollout_30_step_position_mean"]=float(np.mean(errors))
-    torch.save({"state_dict":model.state_dict(),"seed":seed,"metrics":metrics,"history":history}, "experimental_model.pt")
+    torch.save({"state_dict":model.state_dict(),"seed":seed,"metrics":metrics,"history":history}, "models/experimental_model.pt")
     with open("evaluation.json","w") as f: json.dump({"metrics":metrics,"history":history},f,indent=2)
     print(json.dumps(metrics,indent=2),flush=True)
 

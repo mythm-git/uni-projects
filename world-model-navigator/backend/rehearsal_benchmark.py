@@ -24,7 +24,7 @@ def blocker(plan, env):
 def main():
     torch.set_num_threads(1); torch.set_num_interop_threads(1)
     model=WorldModel().eval()
-    model.load_state_dict(torch.load("experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
+    model.load_state_dict(torch.load("models/experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
     parser=argparse.ArgumentParser()
     parser.add_argument('--dynamic-only',action='store_true')
     parser.add_argument('--output',default='rehearsal_benchmark.json')

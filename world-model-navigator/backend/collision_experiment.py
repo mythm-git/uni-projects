@@ -77,7 +77,7 @@ def main():
     print("torch",torch.__version__,"cuda_build",torch.version.cuda,"cuda_available",torch.cuda.is_available(),flush=True)
     # Baseline checkpoint is loaded without overwriting it.
     baseline=WorldModel()
-    baseline.load_state_dict(torch.load("experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
+    baseline.load_state_dict(torch.load("models/experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
     baseline.eval()
     bx,by,bc,_=collect(424242,800)
     cx,cy,cc,_=targeted(424243,args.episodes)
@@ -106,7 +106,7 @@ def main():
     report={"seed":{"training":424243,"heldout_targeted":999001,"heldout_general":999002},
         "baseline":{"targeted":metrics(baseline,vx,vy,vc,vt,12),"general_one_step":metrics(baseline,fx,fy,fc,[],30)},
         "improved":{"targeted":metrics(model,vx,vy,vc,vt,12),"general_one_step":metrics(model,fx,fy,fc,[],30)}}
-    torch.save({"state_dict":model.state_dict(),"report":report},"collision_model.pt")
+    torch.save({"state_dict":model.state_dict(),"report":report},"models/collision_model.pt")
     Path("collision_comparison.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2),flush=True)
 if __name__=="__main__": main()

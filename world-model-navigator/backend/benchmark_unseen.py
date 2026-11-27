@@ -10,7 +10,7 @@ from world_model import WorldModel
 def main():
     torch.set_num_threads(1)
     model=WorldModel().eval()
-    model.load_state_dict(torch.load("experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
+    model.load_state_dict(torch.load("models/experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
     rng=np.random.default_rng(891773)
     records=[]
     for layout in range(6):

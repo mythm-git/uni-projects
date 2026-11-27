@@ -7,13 +7,13 @@ World Model Navigator separates a ground-truth physics simulator from a neural t
 ```mermaid
 flowchart LR
     User["User"]
-    UI["Browser: index.html, Canvas"]
-    API["FastAPI: server.py"]
+    UI["Browser: frontend/index.html, Canvas"]
+    API["FastAPI: backend/server.py"]
     Sim["Simulation state and fixed-step loop"]
-    Phys["Pymunk: physics.py"]
-    Guide["A* waypoint: planner.py"]
-    MPC["Random-shooting MPC: planner.py"]
-    Encode["Feature encoder: world_model.py"]
+    Phys["Pymunk: backend/physics.py"]
+    Guide["A* waypoint: backend/planner.py"]
+    MPC["Random-shooting MPC: backend/planner.py"]
+    Encode["Feature encoder: backend/world_model.py"]
     Model["PyTorch MLP and baseline checkpoint"]
     User -->|"controls and edits"| UI
     UI -->|"HTTP POST commands and edits"| API
@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 - **Browser:** Canvas renders the simulation, recorded trail, selected trajectory and a subset of candidates. It polls state over HTTP and sends control, obstacle and goal edits.
-- **FastAPI server:** Loads `experimental_model.pt` on CPU, owns the simulation and planner, exposes the local API and runs a fixed-step loop in a background thread.
+- **FastAPI server:** Loads `models/experimental_model.pt` on CPU, owns the simulation and planner, exposes the local API and runs a fixed-step loop in a background thread.
 - **Pymunk environment:** Applies bounded acceleration, damping and collision response to the ball. Goal detection requires a low-speed dwell.
 - **Waypoint guidance:** Programmed A* on a grid uses known obstacle geometry to choose a local target. It is not learned and does not simulate dynamics.
 - **MPC:** Samples and scores candidate actions using neural predictions, then returns the first action segment.
@@ -60,7 +60,7 @@ flowchart LR
     Contact --> Sample
 ```
 
-`train.py` generates seeded trajectories and randomized obstacle layouts. Samples contain encoded state and action, the observed state delta, and a collision label. The baseline training run oversamples collision transitions. `collision_experiment.py` adds face-directed impacts with varied normal and tangential velocities. Samples are generated in memory rather than distributed as a large dataset.
+`backend/train.py` generates seeded trajectories and randomized obstacle layouts. Samples contain encoded state and action, the observed state delta, and a collision label. The baseline training run oversamples collision transitions. `backend/collision_experiment.py` adds face-directed impacts with varied normal and tangential velocities. Samples are generated in memory rather than distributed as a large dataset.
 
 ## Offline training and evaluation
 
@@ -77,7 +77,7 @@ flowchart LR
     Checkpoint --> Report
 ```
 
-The baseline MLP has a 50-value input, two 128-unit SiLU hidden layers and four delta outputs. Baseline training records losses and reports collision and non-collision one-step errors and a 30-step rollout position error. The collision-focused experiment fine-tunes from the baseline, selects a candidate using a separate validation seed, and compares baseline and candidate on identical held-out targeted and general data. `evaluate_models.py` also groups multi-step windows by whether they contain a collision. Training updates weights **offline**; moving a barrier and replanning do not update weights.
+The baseline MLP has a 50-value input, two 128-unit SiLU hidden layers and four delta outputs. Baseline training records losses and reports collision and non-collision one-step errors and a 30-step rollout position error. The collision-focused experiment fine-tunes from the baseline, selects a candidate using a separate validation seed, and compares baseline and candidate on identical held-out targeted and general data. `backend/evaluate_models.py` also groups multi-step windows by whether they contain a collision. Training updates weights **offline**; moving a barrier and replanning do not update weights.
 
 ## Learned inference and MPC
 

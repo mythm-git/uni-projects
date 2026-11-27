@@ -15,7 +15,7 @@ from planner import MPC
 from world_model import WorldModel, predict
 from benchmark_mpc import LEVELS
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 torch.set_num_threads(1)
 
 class Simulation:
@@ -24,7 +24,7 @@ class Simulation:
         self.model=None; self.model_error=None
         try:
             self.model=WorldModel().eval()
-            checkpoint=torch.load(ROOT/"experimental_model.pt",map_location="cpu",weights_only=True)
+            checkpoint=torch.load(ROOT/"models"/"experimental_model.pt",map_location="cpu",weights_only=True)
             self.model.load_state_dict(checkpoint["state_dict"])
         except Exception as exc:
             self.model=None; self.model_error=str(exc)
@@ -100,7 +100,7 @@ def start_loop():
     threading.Thread(target=loop,daemon=True).start()
 
 @app.get("/")
-def index(): return FileResponse(ROOT/"index.html")
+def index(): return FileResponse(ROOT/"frontend"/"index.html")
 
 @app.get("/api/state")
 def state():

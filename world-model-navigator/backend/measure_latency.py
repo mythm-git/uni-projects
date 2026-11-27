@@ -18,7 +18,7 @@ class TimedModel(torch.nn.Module):
 def main():
     torch.set_num_threads(1); torch.set_num_interop_threads(1)
     model=WorldModel().eval()
-    model.load_state_dict(torch.load("experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
+    model.load_state_dict(torch.load("models/experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
     timed=TimedModel(model).eval(); planner=MPC(timed,seed=4,candidates=32,horizon=30)
     state=Environment().state()
     for _ in range(5): planner.plan(state)

@@ -43,7 +43,7 @@ def main():
     report={"seeds":{"targeted":999001,"general":999002},"models":{}}
     for name,filename in [("baseline","experimental_model.pt"),("candidate","collision_model.pt")]:
         model=WorldModel().eval()
-        model.load_state_dict(torch.load(filename,map_location="cpu",weights_only=True)["state_dict"])
+        model.load_state_dict(torch.load(Path("models") / filename,map_location="cpu",weights_only=True)["state_dict"])
         report["models"][name]={"targeted":metrics(model,x,y,c,tr,12),
             "general":metrics(model,gx,gy,gc,annotated,30),
             "targeted_impact_groups":impact_groups(model,x,y,c,tr)}

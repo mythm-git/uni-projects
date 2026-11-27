@@ -3,7 +3,7 @@ import torch
 from world_model import WorldModel
 
 def test_experimental_checkpoint_loads():
-    path = Path(__file__).resolve().parents[1] / 'experimental_model.pt'
+    path = Path(__file__).resolve().parents[1] / 'models' / 'experimental_model.pt'
     checkpoint = torch.load(path, map_location='cpu', weights_only=True)
     model = WorldModel()
     model.load_state_dict(checkpoint['state_dict'])
