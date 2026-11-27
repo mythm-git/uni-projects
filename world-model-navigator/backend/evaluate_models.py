@@ -47,6 +47,6 @@ def main():
         report["models"][name]={"targeted":metrics(model,x,y,c,tr,12),
             "general":metrics(model,gx,gy,gc,annotated,30),
             "targeted_impact_groups":impact_groups(model,x,y,c,tr)}
-    Path("paired_evaluation.json").write_text(json.dumps(report,indent=2))
+    Path("results/paired_evaluation.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2),flush=True)
 if __name__=="__main__": main()

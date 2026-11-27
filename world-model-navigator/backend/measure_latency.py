@@ -27,6 +27,6 @@ def main():
     def summary(values): return {"count":len(values),"mean_ms":float(np.mean(values)),"p95_ms":float(np.quantile(values,.95))}
     report={"torch_threads":1,"candidates":32,"horizon_steps":30,"warmup_plans":5,
             "plan":summary(durations),"model_forward_batch":summary(timed.samples)}
-    Path("latency_measurement.json").write_text(json.dumps(report,indent=2))
+    Path("results/latency_measurement.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
 if __name__=="__main__": main()

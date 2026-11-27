@@ -32,5 +32,5 @@ def main():
                     "status":status,"steps":step+1,"collision_steps":collisions,
                     "plan_ms_mean":float(np.mean(times))}
             records.append(record); print(json.dumps(record),flush=True)
-    Path("mpc_unseen_results.json").write_text(json.dumps({"checkpoint":"experimental_model.pt","layout_seed":891773,"records":records},indent=2))
+    Path("results/mpc_unseen_results.json").write_text(json.dumps({"checkpoint":"experimental_model.pt","layout_seed":891773,"records":records},indent=2))
 if __name__=="__main__": main()

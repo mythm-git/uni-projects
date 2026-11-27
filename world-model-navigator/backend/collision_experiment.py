@@ -107,6 +107,6 @@ def main():
         "baseline":{"targeted":metrics(baseline,vx,vy,vc,vt,12),"general_one_step":metrics(baseline,fx,fy,fc,[],30)},
         "improved":{"targeted":metrics(model,vx,vy,vc,vt,12),"general_one_step":metrics(model,fx,fy,fc,[],30)}}
     torch.save({"state_dict":model.state_dict(),"report":report},"models/collision_model.pt")
-    Path("collision_comparison.json").write_text(json.dumps(report,indent=2))
+    Path("results/collision_comparison.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2),flush=True)
 if __name__=="__main__": main()

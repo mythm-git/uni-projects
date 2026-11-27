@@ -46,6 +46,7 @@ See the [architecture guide](docs/ARCHITECTURE.md) for the full training, infere
 | [backend/](backend/) | Evaluation and navigation benchmark scripts |
 | [models/](models/) | Baseline and experimental model checkpoints |
 | [tests/](tests/) | Physics, model, planner, and API tests |
+| [results/](results/) | Recorded evaluation and benchmark results |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | Training details, measurements, and limitations |
 
 ## Quick start

@@ -27,7 +27,7 @@ def main():
     model.load_state_dict(torch.load("models/experimental_model.pt",map_location="cpu",weights_only=True)["state_dict"])
     parser=argparse.ArgumentParser()
     parser.add_argument('--dynamic-only',action='store_true')
-    parser.add_argument('--output',default='rehearsal_benchmark.json')
+    parser.add_argument('--output',default='results/rehearsal_benchmark.json')
     args=parser.parse_args()
     results=[]
     for level, obstacles in LEVELS.items():

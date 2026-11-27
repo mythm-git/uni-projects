@@ -18,7 +18,7 @@ def main():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('--checkpoint', default='models/experimental_model.pt')
-    parser.add_argument('--output', default='mpc_results.json')
+    parser.add_argument('--output', default='results/mpc_results.json')
     args=parser.parse_args()
     checkpoint=Path(args.checkpoint)
     model=WorldModel()
